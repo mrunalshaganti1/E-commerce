@@ -1,3 +1,4 @@
+import { API_URL } from '../../config';
 import React, { useEffect, useState } from 'react'
 import './ListProduct.css'
 import cross_icon from '../../assets/cross_icon.png'
@@ -7,7 +8,7 @@ const ListProduct = () => {
   const [allproducts, setAllProducts] = useState([]);
 
   const fetchInfo = async () => {
-    await fetch('http://localhost:4000/allproducts').then((response) => response.json())
+    await fetch(`${API_URL}/allproducts`).then((response) => response.json())
     .then((data) => {setAllProducts(data)});
   }
 
@@ -16,7 +17,7 @@ const ListProduct = () => {
   }, [])
 
   const removeProduct = async (id) => {
-    await fetch('http://localhost:4000/removeproduct', {
+    await fetch(`${API_URL}/removeproduct`, {
       method:'POST',
       headers:{
         Accept:'applicationn/json',

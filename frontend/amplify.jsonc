@@ -1,0 +1,11 @@
+{
+  // Customer storefront (Create React App -> build/).
+  // Build-time variable: REACT_APP_API_URL = the mern-ecommerce-api URL.
+  "name": "mern-ecommerce-store",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "build"
+  },
+  "spa_fallback": "/index.html"
+}
