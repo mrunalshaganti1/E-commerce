@@ -22,7 +22,7 @@ app.use(express.json());
 app.use(cors());
 
 // MongoDB Database Connection
-mongoose.connect(MONGODB_URI);
+mongoose.connect(MONGODB_URI).catch((error) => console.error("MongoDB connection failed:", error.message));
 
 //API Endpoint
 app.get("/", (request, response)=> {
