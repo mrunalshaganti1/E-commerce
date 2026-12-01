@@ -1,0 +1,11 @@
+{
+  // Express API on Amplify Gen 3 compute via the official Node.js adapter.
+  // Runtime config (set with `aws amplifygen3 var set`, never here):
+  //   MONGODB_URI (secret), JWT_SECRET (secret), and the S3 integration's BUCKET_NAME / BUCKET_REGION.
+  "name": "mern-ecommerce-api",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint index.js",
+    "output_directory": ".amplify"
+  }
+}

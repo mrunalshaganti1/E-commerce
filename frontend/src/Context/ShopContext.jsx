@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React, { createContext, useEffect, useState } from "react";
 
 export const ShopContext = createContext(null);
@@ -16,12 +17,12 @@ const ShopContextProvider = (props) => {
     const [cartItems, setCartItems] = useState(getDefaultCart());
 
     useEffect(() => {
-        fetch('http://localhost:4000/allProducts')
+        fetch(`${API_URL}/allProducts`)
         .then((response) => response.json())
         .then((data) => setAll_Products(data));
 
         if (localStorage.getItem('auth-token')) {
-            fetch('http://localhost:4000/getcart', {
+            fetch(`${API_URL}/getcart`, {
                 method:'POST',
                 headers:{
                     Accept:'application/form-data',
@@ -38,7 +39,7 @@ const ShopContextProvider = (props) => {
     const addToCart = (itemId) =>{
         setCartItems((prev) => ({...prev,[itemId]:prev[itemId]+1}))
         if(localStorage.getItem('auth-token')){
-            fetch('http://localhost:4000/addtocart', {
+            fetch(`${API_URL}/addtocart`, {
                 method:'POST',
                 headers:{
                     Accept:'application/json',
@@ -56,7 +57,7 @@ const ShopContextProvider = (props) => {
     const removeFromCart = (itemId) =>{
         setCartItems((prev) => ({...prev,[itemId]:prev[itemId]-1}))
         if(localStorage.getItem('auth-token')){
-            fetch('http://localhost:4000/removefromcart', {
+            fetch(`${API_URL}/removefromcart`, {
                 method:'POST',
                 headers:{
                     Accept:'application/json',
